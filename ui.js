@@ -502,7 +502,11 @@ async function handleImportFile(file) {
     return;
   }
 
-  var when = data.exportedAt ? shortDate(String(data.exportedAt).slice(0, 10)) : '';
+  var when = '';
+  if (data.exportedAt) {
+    var ex = new Date(data.exportedAt);
+    when = isNaN(ex.getTime()) ? '' : shortDate(dateKey(ex));
+  }
 
   var h = '<div class="modal-wrap">' +
     '<div class="backdrop" data-act="sheet-close" style="z-index:-1"></div>' +
@@ -781,6 +785,17 @@ function bind() {
  * start
  * ------------------------------------------------------------------ */
 
+function trackVisualViewport() {
+  var vv = window.visualViewport;
+  if (!vv) return;
+  var apply = function () {
+    document.documentElement.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+  };
+  vv.addEventListener('resize', apply);
+  vv.addEventListener('scroll', apply);
+  apply();
+}
+
 function registerSW() {
   if (!('serviceWorker' in navigator)) return;
   if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
@@ -806,6 +821,7 @@ async function init() {
     return;
   }
   bind();
+  trackVisualViewport();
   setView('home');
   registerSW();
 }
