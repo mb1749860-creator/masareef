@@ -1,7 +1,7 @@
 /* مصاريفي — service worker.
    Precaches the whole app so it opens and works with no network at all. */
 
-var CACHE = 'masareef-v1';
+var CACHE = 'masareef-v2';
 var ASSETS = [
   './',
   './index.html',
@@ -18,7 +18,9 @@ var ASSETS = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(ASSETS);
+      return cache.addAll(ASSETS.map(function (u) {
+        return new Request(u, { cache: 'reload' });
+      }));
     }).then(function () {
       return self.skipWaiting();
     })

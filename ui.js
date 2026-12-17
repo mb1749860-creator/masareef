@@ -784,9 +784,12 @@ function bind() {
 function registerSW() {
   if (!('serviceWorker' in navigator)) return;
   if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-  window.addEventListener('load', function () {
+  var go = function () {
     navigator.serviceWorker.register('sw.js').catch(function () { /* offline support needs https; app still works */ });
-  });
+  };
+  /* init() awaits IndexedDB first, so the load event may already have fired */
+  if (document.readyState === 'complete') go();
+  else window.addEventListener('load', go);
 }
 
 async function init() {
