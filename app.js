@@ -438,8 +438,8 @@ function listViewHTML() {
       '</div>' +
       '<div class="frow">' +
         '<select id="f-cat" aria-label="القسم">' + catOptionsHTML() + '</select>' +
-        '<input id="f-from" type="date" aria-label="من تاريخ" value="' + esc(f.from) + '">' +
-        '<input id="f-to" type="date" aria-label="إلى تاريخ" value="' + esc(f.to) + '">' +
+        '<label class="datefield"><span>من تاريخ</span><input id="f-from" type="date" value="' + esc(f.from) + '"></label>' +
+        '<label class="datefield"><span>إلى تاريخ</span><input id="f-to" type="date" value="' + esc(f.to) + '"></label>' +
         '<div class="clearwrap"><button class="linkbtn" data-act="clear-filters">مسح الفلاتر</button></div>' +
       '</div>' +
     '</div>' +

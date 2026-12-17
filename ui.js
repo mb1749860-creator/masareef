@@ -122,6 +122,7 @@ function openExpenseSheet(id) {
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
         '</button>' +
       '</div>' +
+      '<div class="amount-label">المبلغ بالجنيه</div>' +
       '<div class="amount-row">' +
         '<input id="x-amount" class="amount-input" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" value="' + (item ? esc(String(item.amount)) : '') + '">' +
         '<span class="amount-cur">ج.م</span>' +
@@ -218,6 +219,7 @@ function openIncomeSheet(id) {
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
         '</button>' +
       '</div>' +
+      '<div class="amount-label">المبلغ بالجنيه</div>' +
       '<div class="amount-row">' +
         '<input id="x-amount" class="amount-input" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" value="' + (item ? esc(String(item.amount)) : '') + '">' +
         '<span class="amount-cur">ج.م</span>' +
@@ -371,6 +373,7 @@ function openExpenseSheetFromState() {
       '<div class="sheet-head"><h2>' + (item ? 'تعديل المصروف' : 'مصروف جديد') + '</h2>' +
         '<button type="button" class="iconbtn plain" data-act="sheet-close" aria-label="إغلاق">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+      '<div class="amount-label">المبلغ بالجنيه</div>' +
       '<div class="amount-row">' +
         '<input id="x-amount" class="amount-input" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" value="' + esc(keep._amount || '') + '">' +
         '<span class="amount-cur">ج.م</span></div>' +

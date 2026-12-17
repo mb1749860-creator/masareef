@@ -1,7 +1,7 @@
 /* مصاريفي — service worker.
    Precaches the whole app so it opens and works with no network at all. */
 
-var CACHE = 'masareef-v3';
+var CACHE = 'masareef-v4';
 var ASSETS = [
   './',
   './index.html',

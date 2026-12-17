@@ -383,6 +383,8 @@ main {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
+.datefield { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.datefield span { font-size: 11.5px; font-weight: 600; color: var(--muted); }
 .frow select { grid-column: 1 / -1; }
 .frow select, .frow input[type="date"] {
   width: 100%;
@@ -624,6 +626,15 @@ main {
   background: rgba(255, 255, 255, .92);
 }
 
+.amount-label {
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  padding-top: 2px;
+  flex: 0 0 auto;
+}
+
 .amount-row {
   display: flex;
   align-items: center;
@@ -646,7 +657,7 @@ main {
   font-variant-numeric: tabular-nums;
 }
 .amount-input:focus { outline: none; }
-.amount-input::placeholder { color: #c8c2b4; }
+.amount-input::placeholder { color: #b9b1a1; }
 .amount-cur { font-size: 15px; font-weight: 700; color: var(--muted); }
 
 .field-label {
